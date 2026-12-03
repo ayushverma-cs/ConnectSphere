@@ -132,3 +132,5 @@ Mongoose models: `User`, `UserProfile`, `Contact`, `Conversation`, `Message`, `M
 - **Avatar does not persist:** check `UPLOAD_DIR` is writable and remains available across server restarts.
 
 See `docs/ARCHITECTURE.md`, `docs/API_DOCUMENTATION.md` and `docs/IMPLEMENTATION_STATUS.md` for implementation details and phase tracking.
+
+For Vercel + Render production configuration and deployment steps, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

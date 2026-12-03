@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: connectsphere-api-ayushverma
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:shared && npm run build:database && npm --workspace server run build
+    startCommand: npm --workspace server run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: none
