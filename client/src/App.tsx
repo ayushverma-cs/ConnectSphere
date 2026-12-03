@@ -1,0 +1,3 @@
+import {Navigate,Route,Routes} from 'react-router-dom';import {AuthProvider as _AuthProvider,useAuth} from './context/AuthContext';import {LoginPage,RegisterPage} from './pages/AuthPages';import {Workspace} from './pages/Workspace';
+function Gate({children}:{children:JSX.Element}){const {user,loading}=useAuth();if(loading)return <div className="loading-screen"><span className="brand-mark">c</span><span>Getting your space ready…</span></div>;return user?children:<Navigate to="/login" replace/>;}
+export default function App(){return <Routes><Route path="/login" element={<LoginPage/>}/><Route path="/register" element={<RegisterPage/>}/><Route path="/app/*" element={<Gate><Workspace/></Gate>}/><Route path="*" element={<Navigate to="/app" replace/>}/></Routes>;}

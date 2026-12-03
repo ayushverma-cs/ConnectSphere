@@ -1,0 +1,3 @@
+export const socketEvents = { messageSend:'message:send', messageCreated:'message:created', messageDelivered:'message:delivered', messageRead:'message:read', typingStart:'typing:start', typingStop:'typing:stop', presenceUpdate:'presence:update', conversationJoin:'conversation:join', conversationLeave:'conversation:leave' } as const;
+export interface PublicUser { id:string; name:string; username:string; email?:string; avatarUrl?:string; bio?:string; isOnline?:boolean; lastSeen?:string; }
+export interface ChatMessage { id:string; conversationId:string; senderId:string; content:string; clientMessageId:string; createdAt:string; editedAt?:string; deletedAt?:string; status?:'sent'|'delivered'|'read'; }

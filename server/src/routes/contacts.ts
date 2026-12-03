@@ -1,0 +1,10 @@
+import {Router} from 'express';
+import {Contact,User} from '@connectsphere/database';
+import {authenticate} from '../middleware/auth';
+import {asyncRoute,fail,ok} from '../utils/http';
+import {objectId,publicUser} from '../services/auth.service';
+const router=Router();router.use(authenticate);
+router.get('/',asyncRoute(async(req,res)=>{const rows=await Contact.find({userId:req.user!.id}).sort({createdAt:-1}).lean();const users=await User.find({_id:{$in:rows.map(x=>x.contactUserId)}}).lean();return ok(res,{contacts:await Promise.all(users.map(user=>publicUser(user)))});}));
+router.post('/:userId',asyncRoute(async(req,res)=>{const contactId=objectId(req.params.userId);if(!contactId)return fail(res,'User not found',404);if(contactId.toString()===req.user!.id)return fail(res,'You cannot add yourself',400);if(!await User.exists({_id:contactId}))return fail(res,'User not found',404);await Contact.updateOne({userId:req.user!.id,contactUserId:contactId},{$setOnInsert:{userId:req.user!.id,contactUserId:contactId}},{upsert:true});return ok(res,{contactId:contactId.toString()},'Contact added');}));
+router.delete('/:userId',asyncRoute(async(req,res)=>{const contactId=objectId(req.params.userId);if(!contactId)return fail(res,'User not found',404);await Contact.deleteOne({userId:req.user!.id,contactUserId:contactId});return ok(res,{},'Contact removed');}));
+export default router;

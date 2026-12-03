@@ -1,0 +1,7 @@
+{
+  "name": "connectsphere",
+  "private": true,
+  "workspaces": ["client", "server", "database", "shared"],
+  "scripts": {"dev":"npm run build:shared && npm run build:database && concurrently -k -n api,web -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"","dev:server":"npm --workspace server run dev","dev:client":"npm --workspace client run dev","build:shared":"npm --workspace shared run build","build:database":"npm --workspace database run build","build":"npm run build:shared && npm run build:database && npm --workspace server run build && npm --workspace client run build","test":"npm run build:shared && npm run build:database && npm --workspace database run test","seed":"npm run build:shared && npm run build:database && npm --workspace database run seed","check":"npm run build"},
+  "devDependencies":{"concurrently":"^9.1.2","typescript":"^5.7.3"}
+}
